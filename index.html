@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Language Buddy</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="logo">🌍</div>
+    <h1>Language Buddy</h1>
+    <p>Learn languages. Speak confidently. Grow every day!</p>
+    <input id="studentName" placeholder="Enter your name">
+    <button onclick="login()">Start Learning 🚀</button>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <h2>🌍 Lingua<span>Buddy</span></h2>
+    <p class="side-label">MENU</p>
+    <button class="nav active" data-page="dashboard">🏠 Dashboard</button>
+    <button class="nav" data-page="learn">📚 Learn Languages</button>
+    <button class="nav" data-page="quiz">🎯 Quiz Challenge</button>
+    <button class="nav" data-page="test">📝 Take a Test</button>
+    <button class="nav" data-page="speak">🎤 Speaking Practice</button>
+    <button class="nav" data-page="chat">🤖 AI Language Buddy</button>
+    <button class="nav" data-page="progress">📊 My Progress</button>
+    <button class="nav" data-page="report">📄 PDF Reports</button>
+    <div class="sidebar-bottom">
+      <p>✨ Keep learning every day!</p>
+      <button onclick="logout()" class="logout">↪ Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h2 id="welcome">Welcome!</h2>
+        <p>Let's make today a learning day.</p>
+      </div>
+      <div class="top-info">
+        <span>🔥 <b id="streak">1</b> Day</span>
+        <span>⭐ <b id="xp">0</b> XP</span>
+        <span id="clock">00:00:00</span>
+      </div>
+    </header>
+
+    <section id="dashboard" class="page">
+      <div class="hero">
+        <div>
+          <span class="hero-tag">YOUR LEARNING JOURNEY</span>
+          <h1>Learn a new language,<br>unlock a new world! 🌎</h1>
+          <p>Practice daily. Improve your vocabulary. Speak with confidence.</p>
+          <button onclick="showPage('learn')">Start Learning →</button>
+        </div>
+        <div class="hero-emoji">🗣️</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card"><span>📚</span><p>Lessons Completed</p><h2 id="lessons">0</h2></div>
+        <div class="stat-card"><span>🎯</span><p>Quiz Score</p><h2 id="scores">0</h2></div>
+        <div class="stat-card"><span>⭐</span><p>Total XP</p><h2 id="totalXP">0</h2></div>
+        <div class="stat-card"><span>🏆</span><p>Achievements</p><h2 id="badges">0</h2></div>
+      </div>
+
+      <div class="content-grid">
+        <div class="panel">
+          <h2>🌟 Choose Your Language</h2>
+          <div id="languageCards" class="language-grid"></div>
+        </div>
+        <div class="panel">
+          <h2>🎯 Daily Goal</h2>
+          <div class="goal-circle"><span id="goalPercent">0%</span></div>
+          <p class="center">Complete 5 learning activities</p>
+          <p class="center"><b id="goalCount">0 / 5</b> activities</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>🚀 Continue Your Learning</h2>
+        <div class="quick-actions">
+          <button onclick="showPage('quiz')">🎯 Play Quiz</button>
+          <button onclick="showPage('speak')">🎤 Practice Speaking</button>
+          <button onclick="showPage('chat')">🤖 Talk to Buddy</button>
+          <button onclick="showPage('progress')">📊 View Progress</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="learn" class="page hidden">
+      <h1>📚 Learn Languages</h1>
+      <p>Choose a language and select your learning level.</p>
+      <div class="panel">
+        <label>Choose language</label>
+        <select id="learnLanguage" onchange="renderLessons()"></select>
+        <div class="level-grid">
+          <button class="level" onclick="setLevel('Beginner')">🌱 Beginner</button>
+          <button class="level" onclick="setLevel('Intermediate')">🚀 Intermediate</button>
+          <button class="level" onclick="setLevel('Advanced')">🏆 Advanced</button>
+        </div>
+        <h2 id="lessonHeading">Beginner Lessons</h2>
+        <div id="lessonList" class="lesson-grid"></div>
+      </div>
+    </section>
+
+    <section id="quiz" class="page hidden">
+      <h1>🎯 Quiz Challenge</h1>
+      <p>Test your vocabulary and language knowledge.</p>
+      <div class="panel quiz-box">
+        <label>Language</label>
+        <select id="quizLanguage"></select>
+        <label>Difficulty</label>
+        <select id="quizLevel">
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+        <div id="quizArea">
+          <h2>Ready to play?</h2>
+          <p>Answer questions and earn XP points!</p>
+          <button onclick="startQuiz()">Start Quiz 🚀</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="test" class="page hidden">
+      <h1>📝 Language Test</h1>
+      <p>Take a test and check what you have learned.</p>
+      <div class="panel">
+        <label>Choose Language</label>
+        <select id="testLanguage"></select>
+        <button onclick="startTest()">Start 10-Question Test</button>
+        <div id="testArea"></div>
+      </div>
+    </section>
+
+    <section id="speak" class="page hidden">
+      <h1>🎤 Pronunciation Practice</h1>
+      <p>Listen, repeat and improve your speaking skills.</p>
+      <div class="panel">
+        <label>Choose Language</label>
+        <select id="speakLanguage"></select>
+        <div class="speak-card">
+          <h2 id="speakWord">Hello</h2>
+          <p id="speakMeaning">Practice your first word!</p>
+          <button onclick="speakCurrent()">🔊 Listen</button>
+          <button onclick="nextWord()">➡ Next Word</button>
+          <button onclick="startSpeaking()">🎙 Speak Now</button>
+          <p id="speechResult">Your speaking practice will appear here.</p>
+        </div>
+        <h3>Sentence Practice</h3>
+        <div class="speak-card">
+          <p id="sentence">How are you today?</p>
+          <button onclick="speakSentence()">🔊 Listen to Sentence</button>
+          <button onclick="listenSentence()">🎙 Repeat Sentence</button>
+          <p id="sentenceResult"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="chat" class="page hidden">
+      <h1>🤖 AI Language Buddy</h1>
+      <p>Practice casual and formal conversations.</p>
+      <div class="panel">
+        <label>Choose language</label>
+        <select id="chatLanguage"></select>
+        <label>Conversation type</label>
+        <select id="chatType">
+          <option value="casual">😊 Casual Conversation</option>
+          <option value="formal">👔 Formal Conversation</option>
+        </select>
+        <div id="chatMessages" class="chat-messages">
+          <div class="bot-message">Hello! I am your Language Buddy. What would you like to learn today? 🌟</div>
+        </div>
+        <div class="chat-input">
+          <input id="chatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendMessage()">
+          <button onclick="sendMessage()">Send ➤</button>
+        </div>
+        <p class="small-note">Demo AI mode: responses use built-in language-learning examples.</p>
+      </div>
+    </section>
+
+    <section id="progress" class="page hidden">
+      <h1>📊 My Learning Progress</h1>
+      <div class="stats">
+        <div class="stat-card"><span>⭐</span><p>Total XP</p><h2 id="progressXP">0</h2></div>
+        <div class="stat-card"><span>📚</span><p>Lessons</p><h2 id="progressLessons">0</h2></div>
+        <div class="stat-card"><span>🎯</span><p>Correct Answers</p><h2 id="correctAnswers">0</h2></div>
+        <div class="stat-card"><span>🏆</span><p>Achievements</p><h2 id="progressBadges">0</h2></div>
+      </div>
+      <div class="panel">
+        <h2>Learning Activity</h2>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <p id="progressText">0% completed</p>
+        <h3>🏅 Your Achievements</h3>
+        <div id="achievementList" class="achievement-list"></div>
+      </div>
+    </section>
+
+    <section id="report" class="page hidden">
+      <h1>📄 Learning Reports</h1>
+      <div class="panel report-box">
+        <div class="report-icon">📑</div>
+        <h2>Your Learning Report</h2>
+        <p>Download a report of your lessons, quiz results, XP and achievements.</p>
+        <button onclick="downloadReport()">⬇ Download PDF Report</button>
+      </div>
+    </section>
+
+    <footer>Made with 💜 AI Language Buddy | Learn • Speak • Achieve</footer>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
